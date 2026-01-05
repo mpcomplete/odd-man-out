@@ -8,15 +8,27 @@
 </head>
 <body>
     <div id="game-container">
-        <div id="circle1" class="circle"></div>
-        <div id="circle2" class="circle"></div>
-        <div id="circle3" class="circle"></div>
+        <div id="circle1" class="circle">1</div>
+        <div id="circle2" class="circle">2</div>
+        <div id="circle3" class="circle">3</div>
+        <div id="circle4" class="circle">4</div>
+        <div id="circle5" class="circle">5</div>
+        <div id="circle6" class="circle">6</div>
+        <div id="circle7" class="circle">7</div>
+        <div id="circle8" class="circle">8</div>
     </div>
     <div id="scores">
-        <p>Fastest: <span id="fastest">0.00</span>s</p>
-        <p>Slowest: <span id="slowest">0.00</span>s</p>
-        <p>Average: <span id="average">0.00</span>s</p>
-        <p>Attempts: <span id="attempts">0</span></p>
+        <p>Round: <span id="round">0</span>/25</p>
+        <p>Incorrect: <span id="incorrect">0</span></p>
+    </div>
+    <div id="results" style="display: none;">
+        <h2>Results</h2>
+        <p>Scores: <span id="score-list"></span></p>
+        <p>Total: <span id="total"></span>s</p>
+        <p>Average: <span id="avg"></span>s</p>
+        <p>Best: <span id="best"></span>s</p>
+        <p>Worst: <span id="worst"></span>s</p>
+        <p>Incorrect: <span id="final-incorrect"></span></p>
     </div>
     <script src="script.js"></script>
 </body>

@@ -20,8 +20,17 @@ body {
     height: 100px;
     border-radius: 50%;
     background-color: #3498db;
-    top: 50%;
-    transform: translateY(-50%);
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 100px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.circle.lit {
+    background-color: #f1c40f;
 }
 
 #scores {
