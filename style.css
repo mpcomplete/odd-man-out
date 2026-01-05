@@ -16,6 +16,16 @@ body {
 
 .circle {
     position: absolute;
+    width: 175px;
+    height: 175px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle span {
     width: 100px;
     height: 100px;
     border-radius: 50%;
@@ -25,11 +35,12 @@ body {
     font-weight: bold;
     text-align: center;
     line-height: 100px;
-    cursor: pointer;
-    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.circle.lit {
+.circle.lit span {
     background-color: #f1c40f;
 }
 

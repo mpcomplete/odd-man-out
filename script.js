@@ -19,7 +19,7 @@ let startTime;
 let currentLit = [];
 
 // Calculate positions
-const width = window.innerWidth;
+const width = window.innerWidth - 50;
 const height = window.innerHeight;
 const r = width / 2;
 const centerX = width / 2;
@@ -36,8 +36,8 @@ for (let i = 1; i <= 8; i++) {
 
 // Set positions
 for (let i = 0; i < 8; i++) {
-    circles[i].style.left = (positions[i].x - 50) + 'px';
-    circles[i].style.top = (positions[i].y - 50) + 'px';
+    circles[i].style.left = (positions[i].x - 75) + 'px';
+    circles[i].style.top = (positions[i].y - 75) + 'px';
 }
 
 function generateLit() {
