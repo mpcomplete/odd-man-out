@@ -54,3 +54,27 @@ body {
 #scores p {
     margin: 5px 0;
 }
+
+.feedback {
+    position: absolute;
+    font-size: 100px;
+    font-weight: bold;
+    pointer-events: none;
+    transform: scale(2);
+    animation: throb 400ms ease-in;
+    z-index: 10;
+}
+
+.correct {
+    color: green;
+}
+
+.incorrect {
+    color: red;
+}
+
+@keyframes throb {
+    0% { transform: scale(3); }
+    20% { transform: scale(2); }
+    100% { transform: scale(2); }
+}

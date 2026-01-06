@@ -2,6 +2,7 @@ const circles = [];
 for (let i = 1; i <= 8; i++) {
     circles.push(document.getElementById('circle' + i));
 }
+const gameContainer = document.getElementById('game-container');
 const roundEl = document.getElementById('round');
 const incorrectEl = document.getElementById('incorrect');
 const resultsDiv = document.getElementById('results');
@@ -90,16 +91,40 @@ function startRound() {
 
 function handleChoice(index) {
     let endTime = performance.now();
-    let time = (endTime - startTime) / 1000;
     let farthest = getFarthest(currentLit);
-    if (farthest.includes(index)) {
-        times.push(time);
+    let isCorrect = farthest.includes(index);
+
+    // Create feedback
+    let feedback = document.createElement('div');
+    feedback.classList.add('feedback');
+    if (isCorrect) {
+        feedback.classList.add('correct');
+        feedback.innerHTML = '✓';
     } else {
-        times.push(5);
-        incorrect++;
-        incorrectEl.textContent = incorrect;
+        feedback.classList.add('incorrect');
+        feedback.innerHTML = '✗';
     }
-    startRound();
+
+    // Position over the clicked circle
+    let circle = circles[index];
+    let rect = circle.getBoundingClientRect();
+    feedback.style.left = (rect.left + rect.width / 2 - 40) + 'px';
+    feedback.style.top = (rect.top + rect.height / 2 - 70) + 'px';
+    gameContainer.appendChild(feedback);
+
+    // After animation, remove and proceed
+    setTimeout(() => {
+        gameContainer.removeChild(feedback);
+        let time = (endTime - startTime) / 1000;
+        if (isCorrect) {
+            times.push(time);
+        } else {
+            times.push(5);
+            incorrect++;
+            incorrectEl.textContent = incorrect;
+        }
+        startRound();
+    }, 400);
 }
 
 // Event listeners
